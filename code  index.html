@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Arma tu Canasta 💝</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f7;
+      padding: 20px;
+    }
+    h1 {
+      color: #c9184a;
+    }
+    .item {
+      margin: 10px 0;
+    }
+    .total {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #333;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #c9184a;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Arma tu canasta 💝</h1>
+  <p>Selecciona lo que quieres incluir:</p>
+
+  <div class="item">
+    <input type="checkbox" value="120" onchange="calcular()"> Canasta base ($120)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="122" onchange="calcular()"> Desayuno ($122)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="100" onchange="calcular()"> Peluche ($100)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="30" onchange="calcular()"> Jugo ($30)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="90" onchange="calcular()"> Chocolates ($90)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="100" onchange="calcular()"> Postre ($100)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="150" onchange="calcular()"> Flores ($150)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="48" onchange="calcular()"> Vino ($48)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="45" onchange="calcular()"> Copas ($45)
+  </div>
+  <div class="item">
+    <input type="checkbox" value="16" onchange="calcular()"> Carta personalizada ($16)
+  </div>
+
+  <div class="total">
+    Total: $<span id="total">0</span> MXN
+  </div>
+
+  <button onclick="enviarWhatsApp()">Pedir por WhatsApp</button>
+
+  <script>
+    function calcular() {
+      let total = 0;
+      document.querySelectorAll('input[type=checkbox]:checked').forEach(item => {
+        total += parseInt(item.value);
+      });
+      document.getElementById("total").innerText = total;
+    }
+
+    function enviarWhatsApp() {
+      let total = document.getElementById("total").innerText;
+      let mensaje = "Hola, armé mi canasta y el total es $" + total + " MXN. Me gustaría hacer el pedido 💝";
+      let telefono = "521XXXXXXXXXX"; // CAMBIA ESTE NÚMERO
+      let url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
